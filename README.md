@@ -18,7 +18,7 @@ Either click the green **Code** button on GitHub and choose **Download ZIP**, th
 Git:
 
 ```
-git clone https://github.com/20MeghaShyam05/photoclean.git
+git clone https://github.com/20MeghaShyam05/photocleanup.git
 ```
 
 ### 2. Install and start
@@ -27,7 +27,7 @@ git clone https://github.com/20MeghaShyam05/photoclean.git
 
 1. Install Python from [python.org](https://www.python.org/downloads/). In the installer, tick
    **Add python.exe to PATH**.
-2. Open the downloaded `photoclean` folder and double-click **`Install PhotoClean.bat`**. It sets up
+2. Open the downloaded `photocleanup` folder (`photocleanup-main` if you used Download ZIP) and double-click **`Install PhotoClean.bat`**. It sets up
    PhotoClean for your Windows user (in `%USERPROFILE%\.photoclean-venv`). This downloads about 1 GB
    of libraries and takes a few minutes. You only do this once.
 3. Double-click **`Start PhotoClean.bat`** whenever you want to use the app. Your browser opens by
