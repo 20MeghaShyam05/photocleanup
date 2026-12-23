@@ -1,0 +1,6 @@
+* text=auto
+# Windows batch files need Windows line endings to run.
+*.bat text eol=crlf
+*.png binary
+*.jpg binary
+*.ico binary

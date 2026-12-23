@@ -1,0 +1,44 @@
+.body {
+  display: grid;
+  gap: 14px;
+}
+.table {
+  border-collapse: collapse;
+  inline-size: 100%;
+}
+.table th,
+.table td {
+  padding: 7px 0 7px 16px;
+  text-align: end;
+  border-block-end: 1px solid var(--line);
+  font-weight: 400;
+}
+.table thead th {
+  color: var(--muted);
+}
+.table th:first-child {
+  text-align: start;
+  padding-inline-start: 0;
+}
+.table .total th,
+.table .total td {
+  font-weight: 700;
+  border: 0;
+}
+.risky {
+  margin: 8px 0;
+  padding-inline-start: 18px;
+  max-block-size: 180px;
+  overflow: auto;
+}
+.confirm {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.buttons {
+  display: flex;
+  justify-content: end;
+  gap: 8px;
+  margin-block-start: 22px;
+}

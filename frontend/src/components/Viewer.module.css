@@ -1,0 +1,106 @@
+/* Always dark: both views are for judging the photo. */
+.viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  background: #101211;
+  color: #ebedec;
+  color-scheme: dark;
+  --panel: #202322;
+  --raised: #2d3130;
+  --line: #3b403e;
+  --keep: #4fc07f;
+  --delete: #f0705f;
+  --warn: #e2ac4a;
+  --focus: #f2c230;
+}
+.top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+}
+.top > strong {
+  flex: 1;
+}
+.hint {
+  color: #a1a8a5;
+}
+.stage {
+  flex: 1;
+  min-block-size: 0;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.whole {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+}
+.prev,
+.next {
+  position: absolute;
+  inset-block-start: calc(50% - 32px);
+  inline-size: 48px;
+  block-size: 64px;
+  font-size: 30px;
+  padding: 0;
+}
+.prev {
+  left: 16px;
+}
+.next {
+  right: 16px;
+}
+.pair {
+  flex: 1;
+  min-block-size: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+.side {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+.pane {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+  background: #080909;
+}
+.pane img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  max-inline-size: none;
+  user-select: none;
+}
+.best {
+  padding: 2px 10px;
+  border-radius: 5px;
+  background: var(--marker);
+  color: var(--marker-ink);
+  font-weight: 700;
+}
+.choice {
+  display: inline-flex;
+  gap: 6px;
+}
+.choice button[aria-pressed="true"][data-choice="keep"] {
+  border-color: var(--keep);
+  color: var(--keep);
+}
+.choice button[aria-pressed="true"][data-choice="delete"] {
+  border-color: var(--delete);
+  color: var(--delete);
+}

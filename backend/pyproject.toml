@@ -1,0 +1,71 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "photoclean"
+version = "1.0.0"
+description = "Local photo cleanup: exact duplicates, near-duplicates, similar shots and blurry photos, with full undo."
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.110",
+  "uvicorn>=0.29",
+  "pydantic>=2.6",
+  "pillow>=10.3",
+  "pillow-heif>=0.16",
+  "opencv-python-headless>=4.9",
+  "numpy>=2.0",
+  "imagehash>=4.3",
+  "scipy>=1.12",
+  "faiss-cpu>=1.8",
+  "torch>=2.3",
+  "open_clip_torch>=2.24",
+  "send2trash>=1.8.3",
+  "platformdirs>=4.2",
+  "psutil>=5.9",
+  "typer>=0.12",
+]
+
+[project.optional-dependencies]
+raw = ["rawpy>=0.21"]
+dev = ["pytest>=8", "pytest-xdist>=3.5", "httpx>=0.27", "ruff>=0.4", "mypy>=1.10", "build>=1.2"]
+
+[project.scripts]
+photoclean = "photoclean.cli:run"
+
+[tool.setuptools.packages.find]
+include = ["photoclean*"]
+
+[tool.setuptools.package-data]
+photoclean = ["db/*.sql", "db/migrations/*.sql", "static/**/*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "W"]
+ignore = ["B008", "SIM105", "SIM108"]
+
+[tool.mypy]
+python_version = "3.11"
+files = ["photoclean"]
+plugins = ["pydantic.mypy"]
+disallow_untyped_defs = true
+check_untyped_defs = true
+warn_unused_ignores = false
+warn_redundant_casts = true
+
+[[tool.mypy.overrides]]
+module = ["imagehash", "faiss", "open_clip", "open_clip.*", "rawpy", "send2trash", "send2trash.*", "cv2", "scipy.*", "psutil", "pillow_heif", "torch", "torch.*"]
+ignore_missing_imports = true
+follow_imports = "skip"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
+addopts = "-m 'not benchmark and not clip'"
+markers = [
+  "benchmark: measures the performance targets in SPEC.md (slow)",
+  "clip: uses the real CLIP model; downloads weights on first run",
+]

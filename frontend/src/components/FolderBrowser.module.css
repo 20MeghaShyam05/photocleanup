@@ -1,0 +1,32 @@
+.where {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-block-end: 12px;
+}
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 4px;
+  block-size: 340px;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.folder {
+  inline-size: 100%;
+  border: 0;
+  background: none;
+  text-align: start;
+  display: flex;
+}
+.none {
+  padding: 16px;
+  color: var(--muted);
+}
+.buttons {
+  display: flex;
+  justify-content: end;
+  gap: 8px;
+  margin-block-start: 18px;
+}

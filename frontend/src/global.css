@@ -1,0 +1,150 @@
+/* Neutral surfaces, so nothing tints the photos. Yellow is the grease pencil used on contact
+   sheets: it marks the best shot and where you are. Green and red only ever mean keep and delete. */
+:root {
+  color-scheme: light dark;
+  --ground: #eceded;
+  --panel: #f9f9f9;
+  --raised: #e0e2e1;
+  --line: #cdd0cf;
+  --ink: #1b1d1c;
+  --muted: #5b615e;
+  --marker: #f2c230;
+  --marker-ink: #1b1d1c;
+  --keep: #1c7d46;
+  --delete: #c23325;
+  --warn: #9a6200;
+  --focus: #1b1d1c;
+  font: 15px/1.45 system-ui, "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #171918;
+    --panel: #202322;
+    --raised: #2d3130;
+    --line: #3b403e;
+    --ink: #ebedec;
+    --muted: #a1a8a5;
+    --keep: #4fc07f;
+    --delete: #f0705f;
+    --warn: #e2ac4a;
+    --focus: #f2c230;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body,
+#root {
+  block-size: 100%;
+}
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+}
+h1 {
+  font-size: 26px;
+  line-height: 1.2;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+h2 {
+  font-size: 18px;
+  line-height: 1.3;
+  margin: 0;
+}
+p {
+  margin: 0;
+}
+a {
+  color: inherit;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  min-block-size: 36px;
+  padding: 6px 14px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  cursor: pointer;
+  white-space: nowrap;
+}
+button:hover:not(:disabled) {
+  background: var(--raised);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+button.primary {
+  background: var(--marker);
+  border-color: var(--marker);
+  color: var(--marker-ink);
+  font-weight: 600;
+}
+button.primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--marker) 85%, #000);
+}
+button.quiet {
+  border-color: transparent;
+  background: none;
+}
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+input[type="text"],
+input[type="number"],
+select,
+textarea {
+  min-block-size: 36px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--panel);
+}
+input[type="checkbox"],
+input[type="radio"],
+input[type="range"] {
+  accent-color: var(--marker);
+}
+kbd {
+  display: inline-block;
+  min-inline-size: 24px;
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--raised);
+  font: inherit;
+  font-size: 13px;
+  text-align: center;
+}
+.muted {
+  color: var(--muted);
+}
+/* File names and paths in any script, each in its own direction. */
+.path {
+  unicode-bidi: plaintext;
+  overflow-wrap: anywhere;
+}
+.clip {
+  unicode-bidi: plaintext;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-inline-size: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

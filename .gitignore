@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.venv/
+node_modules/
+dist/
+build/
+frontend/test-results/
+frontend/playwright-report/
+
+# The original spec as a PDF; SPEC.md has the same text.
+*.pdf
+tests-output/

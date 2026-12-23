@@ -1,0 +1,182 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  min-block-size: 0;
+  background: var(--panel);
+  border-radius: 10px;
+  scroll-snap-align: start;
+  outline: 1px solid var(--line);
+  outline-offset: -1px;
+  position: relative;
+}
+.card[data-state="keep"] {
+  outline: 2px dashed var(--keep);
+}
+.card[data-state="delete"] {
+  outline: 2px dashed var(--delete);
+}
+.card[data-decided="true"] {
+  outline-style: solid;
+  outline-width: 3px;
+}
+/* Where you are: the grease pencil line above the frame. */
+.card[data-focused="true"]::before {
+  content: "";
+  position: absolute;
+  inset-block-start: -9px;
+  inset-inline: 0;
+  block-size: 5px;
+  border-radius: 3px;
+  background: var(--marker);
+}
+.frame {
+  position: relative;
+  flex: 1;
+  min-block-size: 140px;
+  margin: 8px 8px 0;
+  overflow: hidden;
+  border-radius: 5px;
+  background: var(--raised);
+}
+.image {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+  transition: opacity 0.12s;
+}
+.card[data-state="delete"] .image {
+  opacity: 0.4;
+}
+.missing {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+.best {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-start: 8px;
+  padding: 2px 10px;
+  border-radius: 5px;
+  background: var(--marker);
+  color: var(--marker-ink);
+  font-weight: 700;
+}
+.mark {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-end: 8px;
+  inline-size: 32px;
+  block-size: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--panel);
+  font-weight: 700;
+  font-size: 18px;
+  background: var(--keep);
+}
+.card[data-state="delete"] .mark {
+  background: var(--delete);
+}
+.card:not([data-decided="true"]) .mark {
+  background: var(--panel);
+  color: var(--keep);
+  border: 2px dashed currentColor;
+}
+.card[data-state="delete"]:not([data-decided="true"]) .mark {
+  color: var(--delete);
+}
+.score {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  margin: 0;
+  padding: 10px 12px;
+  display: none;
+  gap: 4px;
+  background: rgb(20 22 21 / 0.88);
+  color: #fff;
+  font-size: 13px;
+}
+.frame:hover .score {
+  display: grid;
+}
+.score > div {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  align-items: center;
+}
+.score dd {
+  margin: 0;
+}
+.score i {
+  display: block;
+  block-size: 6px;
+  border-radius: 3px;
+  background: var(--marker);
+}
+.info {
+  padding: 10px 12px 12px;
+  display: grid;
+  gap: 3px;
+  font-size: 14px;
+}
+.name {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-weight: 600;
+}
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+}
+.sharpness {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.sharpness[data-blur="sharp"] {
+  color: var(--keep);
+}
+.sharpness[data-blur="borderline"] {
+  color: var(--warn);
+}
+.sharpness[data-blur="hard"],
+.sharpness[data-blur="blank"] {
+  color: var(--delete);
+}
+.companion {
+  flex: none;
+  padding: 0 6px;
+  border: 1px solid var(--muted);
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.edit {
+  color: var(--warn);
+}
+.buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-block-start: 6px;
+}
+.buttons button[aria-pressed="true"][data-choice="keep"] {
+  border-color: var(--keep);
+  color: var(--keep);
+  font-weight: 600;
+}
+.buttons button[aria-pressed="true"][data-choice="delete"] {
+  border-color: var(--delete);
+  color: var(--delete);
+  font-weight: 600;
+}
